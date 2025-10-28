@@ -1,4 +1,8 @@
-mcp>=1.0.0
+# FastMCP 최신 버전
+fastmcp>=2.10.0
+
+# HTTP 클라이언트
 httpx>=0.27.0
-pydantic>=2.0.0
+
+# 비동기 지원
 uvicorn>=0.30.0
