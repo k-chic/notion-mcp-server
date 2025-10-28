@@ -4,9 +4,19 @@ from fastmcp import FastMCP
 # FastMCP 서버 초기화
 mcp = FastMCP("Notion")
 
+# 환경 변수 디버깅
+print("🔍 DEBUG: All environment variables:")
+for key, value in os.environ.items():
+    if "NOTION" in key or "PORT" in key:
+        print(f"  {key} = {value[:20] if value else 'None'}...")
+
 # Notion API 키 확인
 NOTION_API_KEY = os.getenv("NOTION_API_KEY")
+print(f"🔍 DEBUG: NOTION_API_KEY = {NOTION_API_KEY}")
+
 if not NOTION_API_KEY:
+    print("❌ ERROR: NOTION_API_KEY is not set!")
+    print("Available env vars:", list(os.environ.keys()))
     raise ValueError("❌ NOTION_API_KEY environment variable is required")
 
 print(f"✅ Notion API Key loaded: {NOTION_API_KEY[:10]}...")
