@@ -1,0 +1,1 @@
+web: python notion_mcp_web.py
